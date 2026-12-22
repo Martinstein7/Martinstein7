@@ -1,7 +1,7 @@
 // Gera os SVGs do perfil (sem dependências, Node 20+).
-//   node scripts/cards.mjs projetos  -> assets/projeto-*.svg (rode ao editar a lista abaixo)
+//   node scripts/cards.mjs projetos  -> assets/projeto-*.svg e assets/stack-*.svg (rode ao editar as listas abaixo)
 //   node scripts/cards.mjs destaque  -> dist/destaque.svg (a Action roda sozinha)
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const USER = "Martinstein7";
 const FUSO = "America/Sao_Paulo";
@@ -33,6 +33,14 @@ const PROJETOS = [
   },
 ];
 
+// Os desenhos vêm de logos.json (Simple Icons, CC0).
+const STACK = [
+  ["TypeScript", "typescript", "#2f8bff"], ["React", "react", "#5fd4ff"], ["Node.js", "nodedotjs", "#2f8bff"],
+  ["Java", "openjdk", "#5fd4ff"], ["Python", "python", "#2f8bff"], ["HTML5", "html5", "#5fd4ff"], ["Git", "git", "#ff2e88"],
+];
+
+const LOGOS = JSON.parse(readFileSync(new URL("./logos.json", import.meta.url), "utf8"));
+
 // Mesma paleta do banner.svg
 const C = {
   azul: "#2f8bff", ciano: "#5fd4ff", rosa: "#ff2e88", claro: "#e8f3ff",
@@ -49,27 +57,71 @@ const moldura = (w, h, titulo, miolo) => `<svg xmlns="http://www.w3.org/2000/svg
     <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1a"/><stop offset="1" stop-color="#081838"/></linearGradient>
     <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="${C.ciano}" fill-opacity=".035"/></pattern>
     <style>
-      .pisca { animation: p 1.2s steps(1) infinite } @keyframes p { 50% { opacity: .25 } }
-      @media (prefers-reduced-motion: reduce) { .pisca { animation: none } }
+      /* Entradas tocam uma vez; o que é contínuo fica discreto. Sem animação, tudo aparece no estado final. */
+      .digita { animation: digita .9s steps(16) .3s both } @keyframes digita { from { clip-path: inset(-10% 100% -10% 0) } to { clip-path: inset(-10% 0 -10% 0) } }
+      .sobe { animation: sobe .5s cubic-bezier(.2,.8,.2,1) both } @keyframes sobe { from { opacity: 0; transform: translateY(8px) } }
+      .risca { animation: risca .8s cubic-bezier(.2,.8,.2,1) .9s both; transform-box: fill-box } @keyframes risca { from { transform: scaleX(0) } }
+      .volta { animation: volta 9s linear infinite } @keyframes volta { to { stroke-dashoffset: -100 } }
+      .cursor { animation: pisca 1.1s steps(1) infinite } @keyframes pisca { 50% { opacity: 0 } }
+      .seta { animation: seta 2.4s ease-in-out infinite } @keyframes seta { 0%,55%,100% { transform: none } 75% { transform: translateX(6px) } }
+      .onda { animation: onda 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center } @keyframes onda { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
+      .linha { animation: linha 4s ease-in-out infinite; transform-box: fill-box } @keyframes linha { 0%,100% { transform: scaleX(.25) } 40%,80% { transform: none } }
+      .brilha { animation: brilha 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center } @keyframes brilha { 0%,100% { transform: scale(.75) rotate(0) } 50% { transform: scale(1.15) rotate(45deg) } }
+      .etapa { animation: etapa 9s cubic-bezier(.65,0,.35,1) infinite }
+      @keyframes etapa { 0% { transform: none; opacity: 0 } 5%,18% { transform: none; opacity: 1 } 26%,40% { transform: translate(72px,0) } 48%,62% { transform: translate(144px,0) } 70%,92% { transform: translate(216px,0); opacity: 1 } 98%,100% { transform: translate(216px,0); opacity: 0 } }
+      .reflexo { animation: reflexo 5s ease-in-out infinite } @keyframes reflexo { 0%,45% { transform: translateX(-50px) } 85%,100% { transform: translateX(240px) } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } .volta, .reflexo { display: none } }
     </style>
   </defs>
   <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="6" fill="url(#f)" stroke="${C.linha}"/>
   <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="6" fill="url(#s)"/>
   <path d="M2 34 V8 a6 6 0 0 1 6 -6 H${Math.round(w * 0.3)}" fill="none" stroke="${C.ciano}" stroke-width="2.5"/>
   <path d="M${w - 2} ${h - 34} V${h - 8} a6 6 0 0 1 -6 6 H${Math.round(w * 0.7)}" fill="none" stroke="${C.rosa}" stroke-width="2.5"/>
+  <rect class="volta" x="2" y="2" width="${w - 4}" height="${h - 4}" rx="6" fill="none" stroke="${C.claro}" stroke-opacity=".9" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="5 95"/>
 ${miolo}
 </svg>
 `;
 
-const seta = (x, y) => `<path d="M${x} ${y} h28 m-8 -7 l8 7 l-8 7" fill="none" stroke="${C.rosa}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const seta = (x, y) => `<path class="seta" d="M${x} ${y} h28 m-8 -7 l8 7 l-8 7" fill="none" stroke="${C.rosa}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const cadeado = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="${C.fraco}" stroke-width="2"><rect x="0" y="7" width="15" height="11" rx="2"/><path d="M3.5 7 V4.5 a4 4 0 0 1 8 0 V7"/></g>`;
 
+const atraso = (s) => `style="animation-delay:${s.toFixed(2)}s"`;
+
 const ICONES = {
-  monitor: `<rect x="1" y="3" width="42" height="28" rx="3"/><path d="M15 40 h14 M22 31 v9"/><path d="M9 12 h12 M9 18 h20" stroke="${C.rosa}"/>`,
-  ondas: `<path d="M3 17 v10 M12 9 v26 M31 9 v26 M41 17 v10"/><path d="M21.5 2 v40" stroke="${C.rosa}"/>`,
-  estrela: `<circle cx="17" cy="14" r="9"/><path d="M2 41 c0 -10 6 -15 15 -15 c4 0 7 1 9 3"/><path d="M35 22 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" stroke="${C.rosa}"/>`,
+  monitor: `<rect x="1" y="3" width="42" height="28" rx="3"/><path d="M15 40 h14 M22 31 v9"/><g stroke="${C.rosa}"><path class="linha" d="M9 12 h12"/><path class="linha" ${atraso(0.5)} d="M9 18 h20"/><path class="linha" ${atraso(1)} d="M9 24 h16"/></g>`,
+  // retângulos, e não traços: caixa de largura zero não aceita transform-origin
+  ondas: [[2, 17, 10], [11, 9, 26], [20, 2, 40], [29, 9, 26], [38, 17, 10]].map(([x, y, h], i) =>
+    `<rect class="onda" ${atraso(-[0.2, 0.9, 0.5, 1.4, 0.7][i])} x="${x}" y="${y}" width="3" height="${h}" rx="1.5" stroke="none" fill="${i === 2 ? C.rosa : C.ciano}"/>`).join(""),
+  estrela: `<circle cx="17" cy="14" r="9"/><path d="M2 41 c0 -10 6 -15 15 -15 c4 0 7 1 9 3"/><path class="brilha" d="M35 22 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" stroke="${C.rosa}"/>`,
 };
+
+// Um candidato (rosa) andando pelas etapas do quadro da vaga.
+const quadro = (x, y) => `<g transform="translate(${x} ${y})" aria-hidden="true">
+  ${[2, 1, 2, 0].map((n, c) => `<rect x="${c * 72}" y="0" width="62" height="126" rx="4" fill="${C.caixa}" fill-opacity=".6" stroke="${C.linha}"/><path d="M${c * 72 + 9} 11 h${[26, 34, 22, 30][c]}" stroke="${C.fraco}" stroke-width="3" stroke-linecap="round"/>
+  ${[...Array(n)].map((_, k) => `<rect x="${c * 72 + 7}" y="${54 + k * 34}" width="48" height="27" rx="3" fill="#0f2650" stroke="${C.linha}"/><path d="M${c * 72 + 14} ${63 + k * 34} h22 m-22 9 h32" stroke="${C.azul}" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>`).join("")}`).join("\n  ")}
+  <g class="etapa"><rect x="7" y="21" width="48" height="27" rx="3" fill="#2a1040" stroke="${C.rosa}" stroke-width="1.5"/><circle cx="17" cy="34.5" r="4.5" fill="${C.rosa}"/><path d="M27 31 h20 m-20 8 h13" stroke="${C.claro}" stroke-width="2.5" stroke-linecap="round"/></g>
+</g>`;
+
+function badge([nome, logo, cor], i) {
+  const w = Math.round(48 + nome.length * 9.6);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 32" width="${w}" height="32" role="img" aria-label="${esc(nome)}">
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="c"><rect width="${w}" height="32" rx="3"/></clipPath></defs>
+  <style>
+    .entra { animation: entra .5s cubic-bezier(.2,.8,.2,1) ${(i * 0.12).toFixed(2)}s both } @keyframes entra { from { opacity: 0; transform: translateY(10px) } }
+    .logo { animation: logo 7s ease-in-out ${(1 + i * 0.25).toFixed(2)}s infinite; transform-box: fill-box; transform-origin: center } @keyframes logo { 0%,16%,100% { transform: none } 8% { transform: translateY(-2px) scale(1.2) } }
+    .luz { animation: luz 7s ease-in-out ${(1 + i * 0.25).toFixed(2)}s infinite both } @keyframes luz { 0% { transform: translateX(-50px) } 16%,100% { transform: translateX(${w + 10}px) } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } .luz { display: none } }
+  </style>
+  <g class="entra" clip-path="url(#c)">
+    <rect width="${w}" height="32" fill="#0b1630"/><rect y="30" width="${w}" height="2" fill="${cor}"/>
+    <g transform="translate(11 8) scale(.667)"><path class="logo" fill="${cor}" d="${LOGOS[logo]}"/></g>
+    <text x="36" y="20.5" ${MONO} font-size="13" font-weight="700" textLength="${w - 48}" fill="${C.claro}">${esc(nome)}</text>
+    <rect class="luz" width="40" height="32" fill="url(#g)"/>
+  </g>
+</svg>
+`;
+}
 
 function cardProjeto(p, i) {
   const w = p.destaque ? 860 : 420; // o destaque ocupa a linha inteira
@@ -79,11 +131,12 @@ function cardProjeto(p, i) {
   return moldura(w, 256, `${p.nome}: ${p.frase} ${p.texto.join(" ")}`, `
   <text x="26" y="38" ${MONO} font-size="12.5" letter-spacing="1" fill="${C.fraco}">0${i + 1} / ${esc(p.area)}</text>
   <g transform="translate(${w - 70} 24)" fill="none" stroke="${C.ciano}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONES[p.icone]}</g>
-  <text x="25" y="84" ${MONO} font-size="${p.destaque ? 34 : 28}" font-weight="700" fill="${C.claro}">${esc(p.nome)}</text>
-  <text x="26" y="112" ${SANS} font-size="16.5" font-weight="600" fill="${C.ciano}">${esc(p.frase)}</text>
-  ${p.texto.map((t, n) => `<text x="26" y="${139 + n * 21}" ${SANS} font-size="15.5" fill="${C.texto}">${esc(t)}</text>`).join("\n  ")}
-  <path d="M26 178 H${w - 26}" stroke="${C.linha}"/>
-  <text x="26" y="202" ${MONO} font-size="13.5" font-weight="600" fill="${C.claro}">${esc(p.stack)}</text>
+  <text class="digita" x="25" y="84" ${MONO} font-size="${p.destaque ? 34 : 28}" font-weight="700" fill="${C.claro}">${esc(p.nome)}</text>
+  ${p.destaque ? quadro(488, 30) : ""}
+  <text class="sobe" ${atraso(0.6)} x="26" y="112" ${SANS} font-size="16.5" font-weight="600" fill="${C.ciano}">${esc(p.frase)}</text>
+  ${p.texto.map((t, n) => `<text class="sobe" ${atraso(0.75 + n * 0.12)} x="26" y="${139 + n * 21}" ${SANS} font-size="15.5" fill="${C.texto}">${esc(t)}</text>`).join("\n  ")}
+  <path class="risca" d="M26 178 H${w - 26}" stroke="${C.linha}"/>
+  <text class="sobe" ${atraso(1.2)} x="26" y="202" ${MONO} font-size="13.5" font-weight="600" fill="${C.claro}">${esc(p.stack)}</text>
   <text x="26" y="234" ${MONO} font-size="12.5" letter-spacing="1" fill="${C.fraco}">${p.privado ? "REPOSITÓRIO PRIVADO" : "VER PROJETO"}</text>
   ${rodape}`);
 }
@@ -147,27 +200,31 @@ async function cardDestaque() {
   <text x="28" y="39" ${MONO} font-size="14" letter-spacing="1" fill="${C.fraco}">RELATÓRIO GERAL</text>
   <text x="800" y="39" text-anchor="end" ${MONO} font-size="14" letter-spacing="1" fill="${C.fraco}">REPOSITÓRIO PRIVADO</text>
   ${cadeado(813, 23)}
-  <text x="28" y="82" ${MONO} font-size="30" font-weight="700" fill="${C.claro}"><tspan fill="${C.azul}">❯</tspan> ${esc(DESTAQUE.nome)}</text>
-  ${DESTAQUE.texto.map((t, i) => `<text x="28" y="${112 + i * 23}" ${SANS} font-size="17" fill="${C.texto}">${esc(t)}</text>`).join("\n  ")}
+  <text class="digita" x="28" y="82" ${MONO} font-size="30" font-weight="700" fill="${C.claro}"><tspan fill="${C.azul}">❯</tspan> ${esc(DESTAQUE.nome)}<tspan class="cursor" fill="${C.ciano}">_</tspan></text>
+  ${DESTAQUE.texto.map((t, i) => `<text class="sobe" ${atraso(0.6 + i * 0.12)} x="28" y="${112 + i * 23}" ${SANS} font-size="17" fill="${C.texto}">${esc(t)}</text>`).join("\n  ")}
 
   <text x="28" y="177" ${MONO} font-size="14" letter-spacing="1" fill="${C.ciano}">LINGUAGENS DO PROJETO</text>
   ${etiqueta(488, 154, "TOTAL:", plural(total, "commit", "commits"))}
   ${etiqueta(654, 178, "MÉDIA:", `${media} por dia`)}
   ${langs.map(([nome, n], i) => {
     const y = 222 + i * 28;
+    const larg = Math.max(8, (230 * n) / bytes).toFixed(1);
+    const espera = 1 + i * 0.15;
     return `<text x="28" y="${y}" ${MONO} font-size="14.5" fill="${C.claro}">${esc(corta(nome, 13))}</text>
-  <rect x="152" y="${y - 9}" width="230" height="8" rx="4" fill="${C.caixa}"/><rect x="152" y="${y - 9}" width="${Math.max(8, (230 * n) / bytes).toFixed(1)}" height="8" rx="4" fill="${cores[i]}"/>
-  <text x="456" y="${y}" text-anchor="end" ${MONO} font-size="14.5" fill="${C.texto}">${pct(n)}</text>`;
+  <rect x="152" y="${y - 9}" width="230" height="8" rx="4" fill="${C.caixa}"/><clipPath id="b${i}"><rect x="152" y="${y - 9}" width="${larg}" height="8" rx="4"/></clipPath>
+  <g clip-path="url(#b${i})"><rect class="risca" ${atraso(espera)} x="152" y="${y - 9}" width="${larg}" height="8" rx="4" fill="${cores[i]}"/><rect class="reflexo" ${atraso(espera + 1)} x="152" y="${y - 9}" width="36" height="8" fill="#fff" fill-opacity=".45"/></g>
+  <text class="sobe" ${atraso(espera)} x="456" y="${y}" text-anchor="end" ${MONO} font-size="14.5" fill="${C.texto}">${pct(n)}</text>`;
   }).join("\n  ")}
 
   <rect x="488" y="200" width="344" height="140" rx="4" fill="${C.caixa}" stroke="${C.linha}"/>
-  ${linhas.map(([rotulo, valor], i) => `<text x="506" y="${226 + i * 33}" ${MONO} font-size="13.5" letter-spacing=".5" fill="${C.fraco}">${rotulo}</text><text x="814" y="${226 + i * 33}" text-anchor="end" ${MONO} font-size="14.5" font-weight="700" fill="${i === 0 ? C.ciano : C.claro}">${valor}</text>`).join("\n  ")}`);
+  ${linhas.map(([rotulo, valor], i) => `<g class="sobe" ${atraso(1.1 + i * 0.15)}><text x="506" y="${226 + i * 33}" ${MONO} font-size="13.5" letter-spacing=".5" fill="${C.fraco}">${rotulo}</text><text x="814" y="${226 + i * 33}" text-anchor="end" ${MONO} font-size="14.5" font-weight="700" fill="${i === 0 ? C.ciano : C.claro}">${valor}</text></g>`).join("\n  ")}`);
 }
 
 const modo = process.argv[2];
 if (modo === "projetos") {
   mkdirSync("assets", { recursive: true });
   PROJETOS.forEach((p, i) => writeFileSync(`assets/${p.arquivo}.svg`, cardProjeto(p, i)));
+  STACK.forEach((t, i) => writeFileSync(`assets/stack-${t[1]}.svg`, badge(t, i)));
 } else if (modo === "destaque") {
   let svg;
   try {

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" width="96" height="32" role="img" aria-label="HTML5">
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="c"><rect width="96" height="32" rx="3"/></clipPath></defs>
+  <style>
+    .entra { animation: entra .5s cubic-bezier(.2,.8,.2,1) 0.60s both } @keyframes entra { from { opacity: 0; transform: translateY(10px) } }
+    .logo { animation: logo 7s ease-in-out 2.25s infinite; transform-box: fill-box; transform-origin: center } @keyframes logo { 0%,16%,100% { transform: none } 8% { transform: translateY(-2px) scale(1.2) } }
+    .luz { animation: luz 7s ease-in-out 2.25s infinite both } @keyframes luz { 0% { transform: translateX(-50px) } 16%,100% { transform: translateX(106px) } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } .luz { display: none } }
+  </style>
+  <g class="entra" clip-path="url(#c)">
+    <rect width="96" height="32" fill="#0b1630"/><rect y="30" width="96" height="2" fill="#5fd4ff"/>
+    <g transform="translate(11 8) scale(.667)"><path class="logo" fill="#5fd4ff" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></g>
+    <text x="36" y="20.5" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13" font-weight="700" textLength="48" fill="#e8f3ff">HTML5</text>
+    <rect class="luz" width="40" height="32" fill="url(#g)"/>
+  </g>
+</svg>
