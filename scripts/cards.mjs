@@ -1,5 +1,5 @@
 // Gera os SVGs do perfil (sem dependências, Node 20+).
-//   node scripts/cards.mjs projetos  -> assets/projeto-*.svg e assets/stack-*.svg (rode ao editar as listas abaixo)
+//   node scripts/cards.mjs projetos  -> assets/projeto-*.svg, trajetoria.svg e stack-*.svg (rode ao editar as listas abaixo)
 //   node scripts/cards.mjs destaque  -> dist/destaque.svg (a Action roda sozinha)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -31,6 +31,14 @@ const PROJETOS = [
     texto: ["App desktop que cria playlists no", "Spotify. Player de música a caminho."],
     stack: "React · Tauri · Node.js · Spotify", icone: "ondas",
   },
+];
+
+// Do mais recente para o mais antigo. "ramo" desenha a linha paralela (faculdade).
+const TRAJETORIA = [
+  { quando: "até dez/2028", onde: "UNIP", oque: "Ciência da Computação", marca: "em paralelo", ramo: true },
+  { quando: "ago/2026", onde: "Klubi", oque: "Desenvolvimento de sistemas internos (Aprendiz de TI)", marca: "HEAD" },
+  { quando: "out/2025", onde: "DXC Technology", oque: "Analista de Infraestrutura" },
+  { quando: "2023", onde: "Correia Revestimentos", oque: "Auxiliar Administrativo" },
 ];
 
 // Os desenhos vêm de logos.json (Simple Icons, CC0).
@@ -67,6 +75,8 @@ const moldura = (w, h, titulo, miolo) => `<svg xmlns="http://www.w3.org/2000/svg
       .onda { animation: onda 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center } @keyframes onda { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
       .linha { animation: linha 4s ease-in-out infinite; transform-box: fill-box } @keyframes linha { 0%,100% { transform: scaleX(.25) } 40%,80% { transform: none } }
       .brilha { animation: brilha 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center } @keyframes brilha { 0%,100% { transform: scale(.75) rotate(0) } 50% { transform: scale(1.15) rotate(45deg) } }
+      .traca { stroke-dasharray: 1; animation: traca 1.2s ease-out 1.1s both } @keyframes traca { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+      .pulsa { animation: pulsa 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center } @keyframes pulsa { from { transform: scale(.8); opacity: .9 } 80%,100% { transform: scale(2); opacity: 0 } }
       .etapa { animation: etapa 9s cubic-bezier(.65,0,.35,1) infinite }
       @keyframes etapa { 0% { transform: none; opacity: 0 } 5%,18% { transform: none; opacity: 1 } 26%,40% { transform: translate(72px,0) } 48%,62% { transform: translate(144px,0) } 70%,92% { transform: translate(216px,0); opacity: 1 } 98%,100% { transform: translate(216px,0); opacity: 0 } }
       .reflexo { animation: reflexo 5s ease-in-out infinite } @keyframes reflexo { 0%,45% { transform: translateX(-50px) } 85%,100% { transform: translateX(240px) } }
@@ -102,6 +112,30 @@ const quadro = (x, y) => `<g transform="translate(${x} ${y})" aria-hidden="true"
   ${[...Array(n)].map((_, k) => `<rect x="${c * 72 + 7}" y="${54 + k * 34}" width="48" height="27" rx="3" fill="#0f2650" stroke="${C.linha}"/><path d="M${c * 72 + 14} ${63 + k * 34} h22 m-22 9 h32" stroke="${C.azul}" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>`).join("")}`).join("\n  ")}
   <g class="etapa"><rect x="7" y="21" width="48" height="27" rx="3" fill="#2a1040" stroke="${C.rosa}" stroke-width="1.5"/><circle cx="17" cy="34.5" r="4.5" fill="${C.rosa}"/><path d="M27 31 h20 m-20 8 h13" stroke="${C.claro}" stroke-width="2.5" stroke-linecap="round"/></g>
 </g>`;
+
+function cardTrajetoria() {
+  const y = (i) => 116 + i * 42;
+  const fim = y(TRAJETORIA.length - 1);
+  const rotulo = "Trajetória: " + TRAJETORIA.map((t) => `${t.quando}, ${t.onde}, ${t.oque}`).join("; ");
+  return moldura(860, fim + 34, rotulo, `
+  <circle cx="28" cy="25" r="5" fill="${C.rosa}"/><circle cx="46" cy="25" r="5" fill="#7a5cff"/><circle cx="64" cy="25" r="5" fill="${C.azul}"/>
+  <text x="430" y="30" text-anchor="middle" ${MONO} font-size="13" fill="${C.fraco}">martins@bludhaven: ~</text>
+  <path d="M3 46 H857" stroke="${C.linha}"/>
+  <text class="digita" x="28" y="80" ${MONO} font-size="17" fill="${C.claro}"><tspan fill="${C.ciano}">❯</tspan> git log --graph trajetoria<tspan class="cursor" fill="${C.ciano}">_</tspan></text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path class="traca" pathLength="1" d="M36 ${fim} V${y(1)}" stroke="${C.azul}"/>
+    <path class="traca" ${atraso(1.5)} pathLength="1" d="M36 ${fim - 14} C36 ${fim - 32} 60 ${fim - 26} 60 ${fim - 46} V${y(0)}" stroke="${C.rosa}"/>
+  </g>
+  ${TRAJETORIA.map((t, i) => {
+    const cor = t.ramo ? C.rosa : C.ciano;
+    const x = t.ramo ? 60 : 36;
+    return `<g class="sobe" ${atraso(1.1 + (TRAJETORIA.length - 1 - i) * 0.3)}>
+    ${t.marca === "HEAD" ? `<circle class="pulsa" cx="${x}" cy="${y(i)}" r="7" fill="none" stroke="${cor}" stroke-width="2"/>` : ""}<circle cx="${x}" cy="${y(i)}" r="6" fill="${cor}" stroke="#040a1a" stroke-width="2"/>
+    <text x="84" y="${y(i) + 5}" ${MONO} font-size="14.5" fill="${C.fraco}">${esc(t.quando)}</text>
+    <text x="204" y="${y(i) + 5}" ${SANS} font-size="17" fill="${C.texto}"><tspan font-weight="700" fill="${C.claro}">${esc(t.onde)}</tspan>  ${esc(t.oque)}</text>
+    ${t.marca ? `<text x="832" y="${y(i) + 5}" text-anchor="end" ${MONO} font-size="14" fill="${cor}">(${esc(t.marca)})</text>` : ""}</g>`;
+  }).join("\n  ")}`);
+}
 
 function badge([nome, logo, cor], i) {
   const w = Math.round(48 + nome.length * 9.6);
@@ -224,6 +258,7 @@ const modo = process.argv[2];
 if (modo === "projetos") {
   mkdirSync("assets", { recursive: true });
   PROJETOS.forEach((p, i) => writeFileSync(`assets/${p.arquivo}.svg`, cardProjeto(p, i)));
+  writeFileSync("assets/trajetoria.svg", cardTrajetoria());
   STACK.forEach((t, i) => writeFileSync(`assets/stack-${t[1]}.svg`, badge(t, i)));
 } else if (modo === "destaque") {
   let svg;

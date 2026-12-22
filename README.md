@@ -9,11 +9,15 @@
 
 </div>
 
-<!--
 ## `~/sobre`
 
-Escreva aqui um texto curto sobre você.
--->
+Desenvolvo sistemas de ponta a ponta, do banco de dados à tela, com foco em **back-end** e **cibersegurança**.
+
+Entrei no **Klubi** como aprendiz de TI, pelo help desk, e não parei nele: por iniciativa própria, comecei a construir sistemas internos. Primeiro veio o **Portal de Ativos**, depois o **Routine Tracker**, até chegar ao **Ktalents**, uma plataforma de recrutamento com IA e meu melhor projeto até aqui. Curso Ciência da Computação na **UNIP**, e meu próximo passo é trabalhar 100% com desenvolvimento.
+
+Fora do trabalho, estou me aventurando em um jogo na **Unity** com C# (ainda não subi pro GitHub, mas vem aí), brinco de fazer outro no **Roblox** e crio o **Atmus**, que transforma uma vibe em playlist. E sim, é o Asa Noturna ali em cima.
+
+<img src="./assets/trajetoria.svg" alt="Trajetória: Ciência da Computação na UNIP até dez/2028; Klubi desde ago/2026, desenvolvendo sistemas internos; DXC Technology a partir de out/2025; Correia Revestimentos em 2023" width="100%"/>
 
 ## `~/stack`
 
@@ -39,13 +43,6 @@ Escreva aqui um texto curto sobre você.
 ## `~/projeto-em-destaque`
 
 <img src="https://raw.githubusercontent.com/Martinstein7/Martinstein7/output/destaque.svg" alt="Ktalents: linguagens, total de commits, dias com commit e dia de pico" width="100%"/>
-
-<!--
-## `~/trajetoria`
-
-- ⚙️ Cargo · **Empresa** · 20XX – hoje
-- 📘 Curso · **Faculdade** · 20XX – 20XX
--->
 
 <br/>
 
