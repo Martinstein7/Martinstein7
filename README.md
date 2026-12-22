@@ -27,6 +27,19 @@ Escreva aqui um texto curto sobre você.
   <img src="https://img.shields.io/badge/Git-0B1630?style=for-the-badge&logo=git&logoColor=FF2E88" alt="Git"/>
 </p>
 
+## `~/projetos`
+
+<div align="center">
+
+<img src="./assets/projeto-ktalents.svg" alt="Ktalents: plataforma de recrutamento com site de vagas, sistema do RH e análise com IA (repositório privado)" width="99%"/>
+<a href="https://github.com/Martinstein7/portal-ativos"><img src="./assets/projeto-portal-ativos.svg" alt="Portal de Ativos: inventário de TI com contratos e histórico" width="49%"/></a> <a href="https://github.com/Martinstein7/atmus-music"><img src="./assets/projeto-atmus.svg" alt="Atmus: app desktop que cria playlists no Spotify a partir de um clima" width="49%"/></a>
+
+</div>
+
+## `~/projeto-em-destaque`
+
+<img src="https://raw.githubusercontent.com/Martinstein7/Martinstein7/output/destaque.svg" alt="Ktalents: linguagens, total de commits, dias com commit e dia de pico" width="100%"/>
+
 <!--
 ## `~/trajetoria`
 

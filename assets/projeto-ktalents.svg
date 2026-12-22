@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="Ktalents: Plataforma de recrutamento de ponta a ponta. Site de vagas para o candidato e sistema interno para o RH, com pipeline por vaga, banco de talentos e análise com IA.">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1a"/><stop offset="1" stop-color="#081838"/></linearGradient>
+    <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#5fd4ff" fill-opacity=".035"/></pattern>
+    <style>
+      .pisca { animation: p 1.2s steps(1) infinite } @keyframes p { 50% { opacity: .25 } }
+      @media (prefers-reduced-motion: reduce) { .pisca { animation: none } }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="856" height="252" rx="6" fill="url(#f)" stroke="#1e3a6e"/>
+  <rect x="2" y="2" width="856" height="252" rx="6" fill="url(#s)"/>
+  <path d="M2 34 V8 a6 6 0 0 1 6 -6 H258" fill="none" stroke="#5fd4ff" stroke-width="2.5"/>
+  <path d="M858 222 V248 a6 6 0 0 1 -6 6 H602" fill="none" stroke="#ff2e88" stroke-width="2.5"/>
+
+  <text x="26" y="38" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">01 / RECRUTAMENTO &amp; IA</text>
+  <g transform="translate(790 24)" fill="none" stroke="#5fd4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="14" r="9"/><path d="M2 41 c0 -10 6 -15 15 -15 c4 0 7 1 9 3"/><path d="M35 22 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" stroke="#ff2e88"/></g>
+  <text x="25" y="84" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="34" font-weight="700" fill="#e8f3ff">Ktalents</text>
+  <text x="26" y="112" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="600" fill="#5fd4ff">Plataforma de recrutamento de ponta a ponta.</text>
+  <text x="26" y="139" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">Site de vagas para o candidato e sistema interno para o RH,</text>
+  <text x="26" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">com pipeline por vaga, banco de talentos e análise com IA.</text>
+  <path d="M26 178 H834" stroke="#1e3a6e"/>
+  <text x="26" y="202" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13.5" font-weight="600" fill="#e8f3ff">TypeScript · React · Node.js · SQLite</text>
+  <text x="26" y="234" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">REPOSITÓRIO PRIVADO</text>
+  <g transform="translate(818 219)" fill="none" stroke="#7d98c4" stroke-width="2"><rect x="0" y="7" width="15" height="11" rx="2"/><path d="M3.5 7 V4.5 a4 4 0 0 1 8 0 V7"/></g>
+</svg>

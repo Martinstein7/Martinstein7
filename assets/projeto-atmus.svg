@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 256" width="420" height="256" role="img" aria-label="Atmus: Do clima em texto à playlist. App desktop que cria playlists no Spotify. Player de música a caminho.">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1a"/><stop offset="1" stop-color="#081838"/></linearGradient>
+    <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#5fd4ff" fill-opacity=".035"/></pattern>
+    <style>
+      .pisca { animation: p 1.2s steps(1) infinite } @keyframes p { 50% { opacity: .25 } }
+      @media (prefers-reduced-motion: reduce) { .pisca { animation: none } }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="416" height="252" rx="6" fill="url(#f)" stroke="#1e3a6e"/>
+  <rect x="2" y="2" width="416" height="252" rx="6" fill="url(#s)"/>
+  <path d="M2 34 V8 a6 6 0 0 1 6 -6 H126" fill="none" stroke="#5fd4ff" stroke-width="2.5"/>
+  <path d="M418 222 V248 a6 6 0 0 1 -6 6 H294" fill="none" stroke="#ff2e88" stroke-width="2.5"/>
+
+  <text x="26" y="38" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">03 / IA &amp; MÚSICA</text>
+  <g transform="translate(350 24)" fill="none" stroke="#5fd4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 v10 M12 9 v26 M31 9 v26 M41 17 v10"/><path d="M21.5 2 v40" stroke="#ff2e88"/></g>
+  <text x="25" y="84" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="28" font-weight="700" fill="#e8f3ff">Atmus</text>
+  <text x="26" y="112" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="600" fill="#5fd4ff">Do clima em texto à playlist.</text>
+  <text x="26" y="139" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">App desktop que cria playlists no</text>
+  <text x="26" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">Spotify. Player de música a caminho.</text>
+  <path d="M26 178 H394" stroke="#1e3a6e"/>
+  <text x="26" y="202" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13.5" font-weight="600" fill="#e8f3ff">React · Tauri · Node.js · Spotify</text>
+  <text x="26" y="234" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">VER PROJETO</text>
+  <path d="M366 230 h28 m-8 -7 l8 7 l-8 7" fill="none" stroke="#ff2e88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

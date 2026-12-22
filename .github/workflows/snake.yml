@@ -15,6 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # Vem antes da cobrinha, que roda em Docker e criaria a pasta dist como root
+      - uses: actions/checkout@v4
+        with:
+          path: perfil
+      - name: Gerar relatório do projeto em destaque
+        run: node perfil/scripts/cards.mjs destaque
+        env:
+          GITHUB_TOKEN: ${{ secrets.KTALENTS_TOKEN }}
+
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
