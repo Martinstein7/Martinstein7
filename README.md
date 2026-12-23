@@ -36,6 +36,7 @@ Fora do trabalho, estou me aventurando em um jogo na **Unity** com C# (ainda nã
 <div align="center">
 
 <img src="./assets/projeto-ktalents.svg" alt="Ktalents: plataforma de recrutamento com site de vagas, sistema do RH e análise com IA (repositório privado)" width="99%"/>
+<a href="https://github.com/Martinstein7/trilho"><img src="./assets/projeto-trilho.svg" alt="Trilho: app desktop de estudo com trilha de aulas montada por IA, flashcards e revisão espaçada" width="99%"/></a>
 <a href="https://github.com/Martinstein7/portal-ativos"><img src="./assets/projeto-portal-ativos.svg" alt="Portal de Ativos: inventário de TI com contratos e histórico" width="49%"/></a> <a href="https://github.com/Martinstein7/atmus-music"><img src="./assets/projeto-atmus.svg" alt="Atmus: app desktop que cria playlists no Spotify a partir de um clima" width="49%"/></a>
 
 </div>

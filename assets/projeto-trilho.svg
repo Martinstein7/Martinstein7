@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="Trilho: Estude qualquer tema em um lugar só. App desktop em que a IA monta a trilha de aulas, com sessões cronometradas, flashcards e revisão espaçada.">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1a"/><stop offset="1" stop-color="#081838"/></linearGradient>
+    <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#5fd4ff" fill-opacity=".035"/></pattern>
+    <style>
+      /* Entradas tocam uma vez; o que é contínuo fica discreto. Sem animação, tudo aparece no estado final. */
+      .digita { animation: digita .9s steps(16) .3s both } @keyframes digita { from { clip-path: inset(-10% 100% -10% 0) } to { clip-path: inset(-10% 0 -10% 0) } }
+      .sobe { animation: sobe .5s cubic-bezier(.2,.8,.2,1) both } @keyframes sobe { from { opacity: 0; transform: translateY(8px) } }
+      .risca { animation: risca .8s cubic-bezier(.2,.8,.2,1) .9s both; transform-box: fill-box } @keyframes risca { from { transform: scaleX(0) } }
+      .volta { animation: volta 9s linear infinite } @keyframes volta { to { stroke-dashoffset: -100 } }
+      .cursor { animation: pisca 1.1s steps(1) infinite } @keyframes pisca { 50% { opacity: 0 } }
+      .seta { animation: seta 2.4s ease-in-out infinite } @keyframes seta { 0%,55%,100% { transform: none } 75% { transform: translateX(6px) } }
+      .onda { animation: onda 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center } @keyframes onda { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
+      .linha { animation: linha 4s ease-in-out infinite; transform-box: fill-box } @keyframes linha { 0%,100% { transform: scaleX(.25) } 40%,80% { transform: none } }
+      .brilha { animation: brilha 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center } @keyframes brilha { 0%,100% { transform: scale(.75) rotate(0) } 50% { transform: scale(1.15) rotate(45deg) } }
+      .trem { animation: trem 11s ease-in-out infinite }
+      @keyframes trem { 0% { transform: none; opacity: 0 } 4%,10% { transform: none; opacity: 1 } 20%,26% { transform: translate(64px,0) } 36%,42% { transform: translate(106px,-42px) } 54%,60% { transform: translate(188px,-42px) } 70%,76% { transform: translate(228px,-2px) } 84%,94% { transform: translate(262px,-2px); opacity: 1 } 98%,100% { transform: translate(262px,-2px); opacity: 0 } }
+      .traca { stroke-dasharray: 1; animation: traca 1.2s ease-out 1.1s both } @keyframes traca { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+      .pulsa { animation: pulsa 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center } @keyframes pulsa { from { transform: scale(.8); opacity: .9 } 80%,100% { transform: scale(2); opacity: 0 } }
+      .etapa { animation: etapa 9s cubic-bezier(.65,0,.35,1) infinite }
+      @keyframes etapa { 0% { transform: none; opacity: 0 } 5%,18% { transform: none; opacity: 1 } 26%,40% { transform: translate(72px,0) } 48%,62% { transform: translate(144px,0) } 70%,92% { transform: translate(216px,0); opacity: 1 } 98%,100% { transform: translate(216px,0); opacity: 0 } }
+      .reflexo { animation: reflexo 5s ease-in-out infinite } @keyframes reflexo { 0%,45% { transform: translateX(-50px) } 85%,100% { transform: translateX(240px) } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } .volta, .reflexo { display: none } }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="856" height="252" rx="6" fill="url(#f)" stroke="#1e3a6e"/>
+  <rect x="2" y="2" width="856" height="252" rx="6" fill="url(#s)"/>
+  <path d="M2 34 V8 a6 6 0 0 1 6 -6 H258" fill="none" stroke="#5fd4ff" stroke-width="2.5"/>
+  <path d="M858 222 V248 a6 6 0 0 1 -6 6 H602" fill="none" stroke="#ff2e88" stroke-width="2.5"/>
+  <rect class="volta" x="2" y="2" width="856" height="252" rx="6" fill="none" stroke="#e8f3ff" stroke-opacity=".9" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="5 95"/>
+
+  <text x="26" y="38" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">02 / ESTUDO &amp; IA</text>
+  <g transform="translate(790 24)" fill="none" stroke="#5fd4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="28" height="31" rx="7"/><path d="M8 19 h28 M15 33 l-6 8 M29 33 l6 8"/><path d="M15 26 h.01 M29 26 h.01" stroke="#ff2e88" stroke-width="4"/></g>
+  <text class="digita" x="25" y="84" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="34" font-weight="700" fill="#e8f3ff">Trilho</text>
+  <g transform="translate(488 30)" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 22 H84 L114 50 V118" stroke="#1e3a6e" stroke-width="5"/><path d="M150 8 H224 L236 20 V118" stroke="#7a5cff" stroke-opacity=".55" stroke-width="5"/>
+  <path d="M8 92 L72 92 L114 50 L196 50 L236 90 L270 90" stroke="#2f8bff" stroke-width="5"/>
+  <circle cx="8" cy="22" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/><circle cx="60" cy="22" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/><circle cx="114" cy="118" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/><circle cx="150" cy="8" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/><circle cx="200" cy="8" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/><circle cx="236" cy="118" r="4.5" fill="#061433" stroke="#7d98c4" stroke-width="2"/>
+  <circle cx="8" cy="92" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/><circle cx="72" cy="92" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/><circle cx="114" cy="50" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/><circle cx="196" cy="50" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/><circle cx="236" cy="90" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/><circle cx="270" cy="90" r="6.5" fill="#061433" stroke="#e8f3ff" stroke-width="2.5"/>
+  <g class="trem"><circle cx="8" cy="92" r="11" fill="#ff2e88" fill-opacity=".25"/><circle cx="8" cy="92" r="5.5" fill="#ff2e88"/></g>
+</g>
+  <text class="sobe" style="animation-delay:0.60s" x="26" y="112" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="16.5" font-weight="600" fill="#5fd4ff">Estude qualquer tema em um lugar só.</text>
+  <text class="sobe" style="animation-delay:0.75s" x="26" y="139" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">App desktop em que a IA monta a trilha de aulas, com</text>
+  <text class="sobe" style="animation-delay:0.87s" x="26" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15.5" fill="#a9c0e4">sessões cronometradas, flashcards e revisão espaçada.</text>
+  <path class="risca" d="M26 178 H834" stroke="#1e3a6e"/>
+  <text class="sobe" style="animation-delay:1.20s" x="26" y="202" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="13.5" font-weight="600" fill="#e8f3ff">JavaScript · Electron · SQLite · Gemini</text>
+  <text x="26" y="234" font-family="'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace" font-size="12.5" letter-spacing="1" fill="#7d98c4">VER PROJETO</text>
+  <path class="seta" d="M806 230 h28 m-8 -7 l8 7 l-8 7" fill="none" stroke="#ff2e88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -14,10 +14,16 @@ const DESTAQUE = {
 const PROJETOS = [
   {
     // Repositório privado: sem link no README e sem "ver projeto" no card.
-    arquivo: "projeto-ktalents", area: "RECRUTAMENTO & IA", nome: "Ktalents", destaque: true, privado: true,
+    arquivo: "projeto-ktalents", area: "RECRUTAMENTO & IA", nome: "Ktalents", cena: "quadro", privado: true,
     frase: "Plataforma de recrutamento de ponta a ponta.",
     texto: ["Site de vagas para o candidato e sistema interno para o RH,", "com pipeline por vaga, banco de talentos e análise com IA."],
     stack: "TypeScript · React · Node.js · SQLite", icone: "estrela",
+  },
+  {
+    arquivo: "projeto-trilho", area: "ESTUDO & IA", nome: "Trilho", cena: "metro",
+    frase: "Estude qualquer tema em um lugar só.",
+    texto: ["App desktop em que a IA monta a trilha de aulas, com", "sessões cronometradas, flashcards e revisão espaçada."],
+    stack: "JavaScript · Electron · SQLite · Gemini", icone: "trem",
   },
   {
     arquivo: "projeto-portal-ativos", area: "GESTÃO DE TI", nome: "Portal de Ativos",
@@ -75,6 +81,8 @@ const moldura = (w, h, titulo, miolo) => `<svg xmlns="http://www.w3.org/2000/svg
       .onda { animation: onda 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center } @keyframes onda { from { transform: scaleY(.35) } to { transform: scaleY(1.1) } }
       .linha { animation: linha 4s ease-in-out infinite; transform-box: fill-box } @keyframes linha { 0%,100% { transform: scaleX(.25) } 40%,80% { transform: none } }
       .brilha { animation: brilha 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center } @keyframes brilha { 0%,100% { transform: scale(.75) rotate(0) } 50% { transform: scale(1.15) rotate(45deg) } }
+      .trem { animation: trem 11s ease-in-out infinite }
+      @keyframes trem { 0% { transform: none; opacity: 0 } 4%,10% { transform: none; opacity: 1 } 20%,26% { transform: translate(64px,0) } 36%,42% { transform: translate(106px,-42px) } 54%,60% { transform: translate(188px,-42px) } 70%,76% { transform: translate(228px,-2px) } 84%,94% { transform: translate(262px,-2px); opacity: 1 } 98%,100% { transform: translate(262px,-2px); opacity: 0 } }
       .traca { stroke-dasharray: 1; animation: traca 1.2s ease-out 1.1s both } @keyframes traca { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
       .pulsa { animation: pulsa 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center } @keyframes pulsa { from { transform: scale(.8); opacity: .9 } 80%,100% { transform: scale(2); opacity: 0 } }
       .etapa { animation: etapa 9s cubic-bezier(.65,0,.35,1) infinite }
@@ -103,6 +111,7 @@ const ICONES = {
   // retângulos, e não traços: caixa de largura zero não aceita transform-origin
   ondas: [[2, 17, 10], [11, 9, 26], [20, 2, 40], [29, 9, 26], [38, 17, 10]].map(([x, y, h], i) =>
     `<rect class="onda" ${atraso(-[0.2, 0.9, 0.5, 1.4, 0.7][i])} x="${x}" y="${y}" width="3" height="${h}" rx="1.5" stroke="none" fill="${i === 2 ? C.rosa : C.ciano}"/>`).join(""),
+  trem: `<rect x="8" y="2" width="28" height="31" rx="7"/><path d="M8 19 h28 M15 33 l-6 8 M29 33 l6 8"/><path d="M15 26 h.01 M29 26 h.01" stroke="${C.rosa}" stroke-width="4"/>`,
   estrela: `<circle cx="17" cy="14" r="9"/><path d="M2 41 c0 -10 6 -15 15 -15 c4 0 7 1 9 3"/><path class="brilha" d="M35 22 l2.6 6.4 l6.4 2.6 l-6.4 2.6 l-2.6 6.4 l-2.6 -6.4 l-6.4 -2.6 l6.4 -2.6 z" stroke="${C.rosa}"/>`,
 };
 
@@ -112,6 +121,21 @@ const quadro = (x, y) => `<g transform="translate(${x} ${y})" aria-hidden="true"
   ${[...Array(n)].map((_, k) => `<rect x="${c * 72 + 7}" y="${54 + k * 34}" width="48" height="27" rx="3" fill="#0f2650" stroke="${C.linha}"/><path d="M${c * 72 + 14} ${63 + k * 34} h22 m-22 9 h32" stroke="${C.azul}" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>`).join("")}`).join("\n  ")}
   <g class="etapa"><rect x="7" y="21" width="48" height="27" rx="3" fill="#2a1040" stroke="${C.rosa}" stroke-width="1.5"/><circle cx="17" cy="34.5" r="4.5" fill="${C.rosa}"/><path d="M27 31 h20 m-20 8 h13" stroke="${C.claro}" stroke-width="2.5" stroke-linecap="round"/></g>
 </g>`;
+
+// Mapa de metrô do Trilho: o trem (rosa) para de estação em estação.
+const metro = (x, y) => {
+  const paradas = [[8, 92], [72, 92], [114, 50], [196, 50], [236, 90], [270, 90]];
+  const caminho = paradas.map((p) => p.join(" ")).join(" L");
+  return `<g transform="translate(${x} ${y})" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 22 H84 L114 50 V118" stroke="${C.linha}" stroke-width="5"/><path d="M150 8 H224 L236 20 V118" stroke="#7a5cff" stroke-opacity=".55" stroke-width="5"/>
+  <path d="M${caminho}" stroke="${C.azul}" stroke-width="5"/>
+  ${[[8, 22], [60, 22], [114, 118], [150, 8], [200, 8], [236, 118]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4.5" fill="#061433" stroke="${C.fraco}" stroke-width="2"/>`).join("")}
+  ${paradas.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="6.5" fill="#061433" stroke="${C.claro}" stroke-width="2.5"/>`).join("")}
+  <g class="trem"><circle cx="8" cy="92" r="11" fill="${C.rosa}" fill-opacity=".25"/><circle cx="8" cy="92" r="5.5" fill="${C.rosa}"/></g>
+</g>`;
+};
+
+const CENAS = { quadro, metro };
 
 function cardTrajetoria() {
   const y = (i) => 116 + i * 42;
@@ -158,15 +182,15 @@ function badge([nome, logo, cor], i) {
 }
 
 function cardProjeto(p, i) {
-  const w = p.destaque ? 860 : 420; // o destaque ocupa a linha inteira
+  const w = p.cena ? 860 : 420; // card com cena ocupa a linha inteira
   const rodape = p.privado
     ? cadeado(w - 42, 219)
     : seta(w - 54, 230);
   return moldura(w, 256, `${p.nome}: ${p.frase} ${p.texto.join(" ")}`, `
   <text x="26" y="38" ${MONO} font-size="12.5" letter-spacing="1" fill="${C.fraco}">0${i + 1} / ${esc(p.area)}</text>
   <g transform="translate(${w - 70} 24)" fill="none" stroke="${C.ciano}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONES[p.icone]}</g>
-  <text class="digita" x="25" y="84" ${MONO} font-size="${p.destaque ? 34 : 28}" font-weight="700" fill="${C.claro}">${esc(p.nome)}</text>
-  ${p.destaque ? quadro(488, 30) : ""}
+  <text class="digita" x="25" y="84" ${MONO} font-size="${p.cena ? 34 : 28}" font-weight="700" fill="${C.claro}">${esc(p.nome)}</text>
+  ${p.cena ? CENAS[p.cena](488, 30) : ""}
   <text class="sobe" ${atraso(0.6)} x="26" y="112" ${SANS} font-size="16.5" font-weight="600" fill="${C.ciano}">${esc(p.frase)}</text>
   ${p.texto.map((t, n) => `<text class="sobe" ${atraso(0.75 + n * 0.12)} x="26" y="${139 + n * 21}" ${SANS} font-size="15.5" fill="${C.texto}">${esc(t)}</text>`).join("\n  ")}
   <path class="risca" d="M26 178 H${w - 26}" stroke="${C.linha}"/>
