@@ -44,7 +44,7 @@ const TRAJETORIA = [
   { quando: "até dez/2028", onde: "UNIP", oque: "Ciência da Computação", marca: "em paralelo", ramo: true },
   { quando: "ago/2026", onde: "Klubi", oque: "Desenvolvimento de sistemas internos (Aprendiz de TI)", marca: "HEAD" },
   { quando: "out/2025", onde: "DXC Technology", oque: "Analista de Infraestrutura" },
-  { quando: "2023", onde: "Correia Revestimentos", oque: "Auxiliar Administrativo" },
+  { quando: "2023", onde: "Correia Revestimentos", oque: "Assistente Administrativo" },
 ];
 
 // Os desenhos vêm de logos.json (Simple Icons, CC0).
